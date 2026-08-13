@@ -1,23 +1,24 @@
 -- =====================================================================
 -- 03. Monthly Conversion Trend
 -- =====================================================================
--- Purpose: The aggregate 7.2% view->purchase conversion rate from
--- 02_purchase_funnel.sql is unusually high vs. typical ecommerce
--- benchmarks (~2-3%). This query breaks conversion down by month to
--- test whether that number is stable or driven by a specific period.
+-- Purpose: Break the overall view-to-purchase conversion rate down by
+-- month to determine whether conversion remained stable throughout the
+-- 92-day observation window.
 --
--- Finding: conversion rate is NOT stable — it peaks in December
--- (holiday shopping) and drops sharply in January. Reporting a single
--- blended rate would misrepresent typical performance.
+-- Finding: conversion varies materially across the three observed
+-- months. It rises from 7.15% in November to 8.62% in December, then
+-- falls to 5.45% in January. The three-month window is too short to
+-- establish a recurring seasonal pattern, so this analysis describes
+-- month-to-month variation rather than claiming seasonality.
 --
 -- Result:
 --   Nov 2020   7.15%
 --   Dec 2020   8.62%
 --   Jan 2021   5.45%
 --
--- month_label is formatted for human/dashboard readability (e.g. "Nov 2020").
--- year_month_raw is retained for correct chronological sorting, since
--- month_label as text would sort alphabetically, not chronologically.
+-- month_label is formatted for dashboard readability (e.g. "Nov 2020").
+-- year_month_raw is retained for correct chronological sorting because
+-- month_label is text and would otherwise sort alphabetically.
 -- =====================================================================
 
 WITH user_funnel AS (
