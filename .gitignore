@@ -1,0 +1,28 @@
+# Raw / processed data — do not commit large exports or credentials
+data/*
+!data/.gitkeep
+!data/README.md
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# Environment / credentials
+.env
+.env.*
+service-account*.json
+*-key.json
+credentials.json
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Jupyter
+*.ipynb_meta
